@@ -108,8 +108,6 @@ public final class ViewDB extends Observable implements Observer, LookupListener
         scrubbing = aScrubbing;
     }
 
-   // List of models currently available in all views
-   private static ArrayList<Boolean> saveStatus = new ArrayList<Boolean>(4);
    // One single vtAssemby for the whole Scene
    private static WebSocketDB websocketdb;
    private static JSONObject jsondb;
