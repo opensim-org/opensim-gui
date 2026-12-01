@@ -275,6 +275,15 @@ public class opensimCommon {
     return opensimCommonJNI.choose(n, k);
   }
 
+  /**
+   *  Convert a SimTK::CoordinateAxis into its lowercase name: "x", "y", or "z".<br>
+   *  This is the inverse of parseCoordinateAxis().<br>
+   *  
+   */
+  public static String getCoordinateAxisName(CoordinateAxis axis) {
+    return opensimCommonJNI.getCoordinateAxisName(CoordinateAxis.getCPtr(axis), axis);
+  }
+
   public static boolean isValidFileName(SWIGTYPE_p_PropertyT_std__string_t value) {
     return opensimCommonJNI.isValidFileName(SWIGTYPE_p_PropertyT_std__string_t.getCPtr(value));
   }

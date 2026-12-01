@@ -10,16 +10,60 @@ package org.opensim.modeling;
 
 /**
  * A class implementing a Ellipsoid joint. The underlying implementation<br>
- * in Simbody is a SimTK::MobilizedBody::Ellipsoid. An Ellipsoid joint provides three<br>
- * mobilities – coordinated rotation and translation along the surface of an ellipsoid<br>
- *  fixed to the parent body. The ellipsoid surface is determined by an input Vec3 which<br>
- * describes the ellipsoid radius. Generalized speeds are equal to the computed angular<br>
- * velocities ( \vec{u} = \vec{\omega}), not a differentiation of<br>
- * position ( \vec{u} \neq \dot{\vec{q}})<br>
+ * in Simbody is a SimTK::MobilizedBody::Ellipsoid.<br>
  * <br>
- * <img src="ellipsoid.gif"/><br>
+ * An Ellipsoid joint provides three mobilities: coordinated rotation and<br>
+ * translation along the surface of an ellipsoid fixed to the parent body. The<br>
+ * three generalized speeds u for this mobilizer are also the same as a<br>
+ * BallJoint, that is the three measure numbers of the angular velocity vector<br>
+ * w_FM (unless the mobilizer is mirrored, see <a href="#ellipsoid_mirroring">ellipsoid_mirroring</a> below),<br>
+ * the relative angular velocity of the joint's child frame (M) in the joint's<br>
+ * parent frame (F), expressed in the F frame. Note that qdot != u for this<br>
+ * joint.<br>
  * <br>
- * @author Ajay Seth
+ * <br>
+ * <br>
+ * This mobilizer can optionally be mirrored about the plane normal to one of<br>
+ * the axes of the joint's parent frame using the `mirror_axis` property, which<br>
+ * is useful for building a left/right pair of joints (e.g., a pair of<br>
+ * shoulders) that are driven by the same coordinates.<br>
+ * <br>
+ * We define S as the reflection that reverses an axis k, that is, s[k] = -1 and<br>
+ * s[i] = 1 otherwise. For example, if mirroring about the Y-axis then<br>
+ * s = [1 -1 1] and S = diag(s):<br>
+ * <br>
+ * <pre><br>
+ *         [ 1  0  0 ]<br>
+ *     S = [ 0 -1  0 ]<br>
+ *         [ 0  0  1 ]<br>
+ * </pre><br>
+ * <br>
+ * Mirroring about F's axis k replaces the cross-mobilizer position p_FM with<br>
+ * S*p_FM and the cross joint rotation R_FM with S*R_FM*S. Therefore, the<br>
+ * mirrored cross-mobilizer transform is defined as:<br>
+ * <br>
+ * <pre><br>
+ *                     [              |        ]<br>
+ *     X_FM_mirrored = [   S*R_FM*S   | S*p_FM ]<br>
+ *                     [..............|........]<br>
+ *                     [ 0    0    0      1    ]<br>
+ * </pre><br>
+ * <br>
+ * The generalized coordinates parameterize an unmirrored rotation, and the<br>
+ * generalized speeds are the angular velocity of the unmirrored joint, so that<br>
+ * N(q) and thus qdot=N(q)*u are the same for a mirrored mobilizer as for an<br>
+ * unmirrored one. In exchange, this means that u is no longer equal to w_FM for<br>
+ * a mirrored mobilizer, but rather:<br>
+ * <br>
+ * <pre><br>
+ *     w_FM = -S u<br>
+ * </pre><br>
+ * <br>
+ * In general, angular quantities are mirrored via w' = -S*w and linear<br>
+ * quantities via v' = S*v.<br>
+ * <br>
+ * See the documentation of SimTK::MobilizedBody::Ellipsoid for more details<br>
+ * about how mirroring affects the internal mobilizer calculations.
  */
 public class EllipsoidJoint extends Joint {
   private transient long swigCPtr;
@@ -155,33 +199,140 @@ public class EllipsoidJoint extends Joint {
     opensimSimulationJNI.EllipsoidJoint_set_radii_x_y_z__SWIG_1(swigCPtr, this, Vec3.getCPtr(value), value);
   }
 
+  public void copyProperty_mirror_axis(EllipsoidJoint source) {
+    opensimSimulationJNI.EllipsoidJoint_copyProperty_mirror_axis(swigCPtr, this, EllipsoidJoint.getCPtr(source), source);
+  }
+
+  public String get_mirror_axis(int i) {
+    return opensimSimulationJNI.EllipsoidJoint_get_mirror_axis__SWIG_0(swigCPtr, this, i);
+  }
+
+  public SWIGTYPE_p_std__string upd_mirror_axis(int i) {
+    return new SWIGTYPE_p_std__string(opensimSimulationJNI.EllipsoidJoint_upd_mirror_axis__SWIG_0(swigCPtr, this, i), false);
+  }
+
+  public void set_mirror_axis(int i, String value) {
+    opensimSimulationJNI.EllipsoidJoint_set_mirror_axis__SWIG_0(swigCPtr, this, i, value);
+  }
+
+  public int append_mirror_axis(String value) {
+    return opensimSimulationJNI.EllipsoidJoint_append_mirror_axis(swigCPtr, this, value);
+  }
+
+  public void constructProperty_mirror_axis() {
+    opensimSimulationJNI.EllipsoidJoint_constructProperty_mirror_axis__SWIG_0(swigCPtr, this);
+  }
+
+  public void constructProperty_mirror_axis(String initValue) {
+    opensimSimulationJNI.EllipsoidJoint_constructProperty_mirror_axis__SWIG_1(swigCPtr, this, initValue);
+  }
+
+  public String get_mirror_axis() {
+    return opensimSimulationJNI.EllipsoidJoint_get_mirror_axis__SWIG_1(swigCPtr, this);
+  }
+
+  public SWIGTYPE_p_std__string upd_mirror_axis() {
+    return new SWIGTYPE_p_std__string(opensimSimulationJNI.EllipsoidJoint_upd_mirror_axis__SWIG_1(swigCPtr, this), false);
+  }
+
+  public void set_mirror_axis(String value) {
+    opensimSimulationJNI.EllipsoidJoint_set_mirror_axis__SWIG_1(swigCPtr, this, value);
+  }
+
+  /**
+   * Default constructor.
+   */
   public EllipsoidJoint() {
     this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_0(), true);
   }
 
   /**
-   *  Convenience Joint like Constructor 
+   * Convenience constructor. Create an EllipsoidJoint by specifying<br>
+   * the parent and child frames and the ellipsoid radii.<br>
+   * <br>
+   * @param name   the name associated with this joint (should be unique<br>
+   *                   from other joints in the same model)<br>
+   * @param parent the parent PhysicalFrame to which this joint connects<br>
+   * @param child  the child PhysicalFrame to which this joint connects<br>
+   * @param radii  the radii of the ellipsoid
    */
-  public EllipsoidJoint(String name, PhysicalFrame parent, PhysicalFrame child, Vec3 ellipsoidRadii) {
-    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_1(name, PhysicalFrame.getCPtr(parent), parent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(ellipsoidRadii), ellipsoidRadii), true);
+  public EllipsoidJoint(String name, PhysicalFrame parent, PhysicalFrame child, Vec3 radii) {
+    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_1(name, PhysicalFrame.getCPtr(parent), parent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(radii), radii), true);
   }
 
   /**
-   *  Deprecated Joint Constructor
+   * Convenience constructor for a joint that is mirrored about the plane<br>
+   * normal to a specified coordinate axis. Create an EllipsoidJoint by<br>
+   * specifying the parent and child frames, the ellipsoid radii, and the<br>
+   * mirror axis.<br>
+   * <br>
+   * @param name   the name associated with this joint (should be unique<br>
+   *                   from other joints in the same model)<br>
+   * @param parent the parent PhysicalFrame to which this joint connects<br>
+   * @param child  the child PhysicalFrame to which this joint connects<br>
+   * @param radii  the radii of the ellipsoid<br>
+   * @param mirrorAxis the parent frame's coordinate axis (e.g.,<br>
+   *                       SimTK::YAxis) whose normal plane the joint is<br>
+   *                       mirrored about
    */
-  public EllipsoidJoint(String name, PhysicalFrame parent, Vec3 locationInParent, Vec3 orientationInParent, PhysicalFrame child, Vec3 locationInChild, Vec3 orientationInChild, Vec3 ellipsoidRadii) {
-    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_2(name, PhysicalFrame.getCPtr(parent), parent, Vec3.getCPtr(locationInParent), locationInParent, Vec3.getCPtr(orientationInParent), orientationInParent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(locationInChild), locationInChild, Vec3.getCPtr(orientationInChild), orientationInChild, Vec3.getCPtr(ellipsoidRadii), ellipsoidRadii), true);
-  }
-
-  public void setEllipsoidRadii(Vec3 radii) {
-    opensimSimulationJNI.EllipsoidJoint_setEllipsoidRadii(swigCPtr, this, Vec3.getCPtr(radii), radii);
+  public EllipsoidJoint(String name, PhysicalFrame parent, PhysicalFrame child, Vec3 radii, CoordinateAxis mirrorAxis) {
+    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_2(name, PhysicalFrame.getCPtr(parent), parent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(radii), radii, CoordinateAxis.getCPtr(mirrorAxis), mirrorAxis), true);
   }
 
   /**
-   *  Turn on/off the ellipsoid drawn by generateDecorations(). 
+   * Convenience constructor. Construct an EllipsoidJoint where the parent and<br>
+   * child frames are specified as well as the location and orientation of the<br>
+   * parent and child frames in their respective physical frames. Also,<br>
+   * specify the ellipsoid radii.<br>
+   * <br>
+   * @param name    the name associated with this joint (should be unique<br>
+   *                    from other joints in the same model)<br>
+   * @param parent  the parent PhysicalFrame to which this joint connects<br>
+   * @param locationInParent     Vec3 of the location of the joint in the<br>
+   *                                 parent frame.<br>
+   * @param orientationInParent  Vec3 of the XYZ body-fixed Euler angles<br>
+   *                                 of the joint frame orientation in the<br>
+   *                                 parent frame.<br>
+   * @param child  the child PhysicalFrame to which this joint connects<br>
+   * @param locationInChild      Vec3 of the location of the joint in the<br>
+   *                                 child frame.<br>
+   * @param orientationInChild   Vec3 of the XYZ body-fixed Euler angles<br>
+   *                                 of the joint frame orientation in the<br>
+   *                                 child frame.<br>
+   * @param radii the radii of the ellipsoid
    */
-  public void setEllipsoidVisible(boolean visible) {
-    opensimSimulationJNI.EllipsoidJoint_setEllipsoidVisible(swigCPtr, this, visible);
+  public EllipsoidJoint(String name, PhysicalFrame parent, Vec3 locationInParent, Vec3 orientationInParent, PhysicalFrame child, Vec3 locationInChild, Vec3 orientationInChild, Vec3 radii) {
+    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_3(name, PhysicalFrame.getCPtr(parent), parent, Vec3.getCPtr(locationInParent), locationInParent, Vec3.getCPtr(orientationInParent), orientationInParent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(locationInChild), locationInChild, Vec3.getCPtr(orientationInChild), orientationInChild, Vec3.getCPtr(radii), radii), true);
+  }
+
+  /**
+   * Convenience constructor for a joint that is mirrored about the plane<br>
+   * normal to a specified coordinate axis. Construct an EllipsoidJoint where<br>
+   * the parent and child frames are specified as well as the location and<br>
+   * orientation of the parent and child frames in their respective physical<br>
+   * frames. Also, specify the ellipsoid radii and the mirror axis.<br>
+   * <br>
+   * @param name    the name associated with this joint (should be unique<br>
+   *                    from other joints in the same model)<br>
+   * @param parent  the parent PhysicalFrame to which this joint connects<br>
+   * @param locationInParent     Vec3 of the location of the joint in the<br>
+   *                                 parent frame.<br>
+   * @param orientationInParent  Vec3 of the XYZ body-fixed Euler angles<br>
+   *                                 of the joint frame orientation in the<br>
+   *                                 parent frame.<br>
+   * @param child  the child PhysicalFrame to which this joint connects<br>
+   * @param locationInChild      Vec3 of the location of the joint in the<br>
+   *                                 child frame.<br>
+   * @param orientationInChild   Vec3 of the XYZ body-fixed Euler angles<br>
+   *                                 of the joint frame orientation in the<br>
+   *                                 child frame.<br>
+   * @param radii the radii of the ellipsoid<br>
+   * @param mirrorAxis the parent frame's coordinate axis (e.g.,<br>
+   *                       SimTK::YAxis) whose normal plane the joint is<br>
+   *                       mirrored about
+   */
+  public EllipsoidJoint(String name, PhysicalFrame parent, Vec3 locationInParent, Vec3 orientationInParent, PhysicalFrame child, Vec3 locationInChild, Vec3 orientationInChild, Vec3 radii, CoordinateAxis mirrorAxis) {
+    this(opensimSimulationJNI.new_EllipsoidJoint__SWIG_4(name, PhysicalFrame.getCPtr(parent), parent, Vec3.getCPtr(locationInParent), locationInParent, Vec3.getCPtr(orientationInParent), orientationInParent, PhysicalFrame.getCPtr(child), child, Vec3.getCPtr(locationInChild), locationInChild, Vec3.getCPtr(orientationInChild), orientationInChild, Vec3.getCPtr(radii), radii, CoordinateAxis.getCPtr(mirrorAxis), mirrorAxis), true);
   }
 
   /**
@@ -206,19 +357,78 @@ public class EllipsoidJoint extends Joint {
   }
 
   /**
-   *  Get a const reference to a Coordinate associated with this Joint.<br>
-   *         @see Coord 
+   * Get a const reference to a Coordinate associated with this Joint.<br>
+   * @see Coord
    */
   public Coordinate getCoordinate(EllipsoidJoint.Coord idx) {
     return new Coordinate(opensimSimulationJNI.EllipsoidJoint_getCoordinate__SWIG_1(swigCPtr, this, idx.swigValue()), false);
   }
 
   /**
-   *  Get a writable reference to a Coordinate associated with this Joint.<br>
-   *         @see Coord 
+   * Get a writable reference to a Coordinate associated with this Joint.<br>
+   * @see Coord
    */
   public Coordinate updCoordinate(EllipsoidJoint.Coord idx) {
     return new Coordinate(opensimSimulationJNI.EllipsoidJoint_updCoordinate__SWIG_1(swigCPtr, this, idx.swigValue()), false);
+  }
+
+  /**
+   * Set the ellipsoid radii.<br>
+   * <br>
+   * This method internally sets the `radii_x_y_z` property value. Therefore,<br>
+   * the change will only take effect in the joint after the system is<br>
+   * recreated (e.g., `Model::initSystem()`).
+   */
+  public void setEllipsoidRadii(Vec3 radii) {
+    opensimSimulationJNI.EllipsoidJoint_setEllipsoidRadii(swigCPtr, this, Vec3.getCPtr(radii), radii);
+  }
+
+  /**
+   * Mirror this joint about the plane normal to the given axis of the<br>
+   * parent frame (see <a href="#ellipsoid_mirroring)">ellipsoid_mirroring)</a>.<br>
+   * <br>
+   * This method internally sets the `mirror_axis` property value. Therefore,<br>
+   * the change will only take effect in the joint after the system is<br>
+   * recreated (e.g., `Model::initSystem()`).
+   */
+  public void setMirrorAxis(CoordinateAxis mirrorAxis) {
+    opensimSimulationJNI.EllipsoidJoint_setMirrorAxis(swigCPtr, this, CoordinateAxis.getCPtr(mirrorAxis), mirrorAxis);
+  }
+
+  /**
+   * Undo joint mirroring, if any.<br>
+   * <br>
+   * This method internally clears the `mirror_axis` property value.<br>
+   * Therefore, the change will only take effect in the joint after the<br>
+   * system is recreated (e.g., `Model::initSystem()`).
+   */
+  public void clearMirrorAxis() {
+    opensimSimulationJNI.EllipsoidJoint_clearMirrorAxis(swigCPtr, this);
+  }
+
+  /**
+   * Whether this joint is mirrored, that is, whether the `mirror_axis`<br>
+   * property is set.
+   */
+  public boolean isMirrored() {
+    return opensimSimulationJNI.EllipsoidJoint_isMirrored(swigCPtr, this);
+  }
+
+  /**
+   * Get the axis of the parent frame about which this joint is mirrored.<br>
+   * <br>
+   * @throws Exception if this joint is not mirrored; use isMirrored() to<br>
+   *         check first.
+   */
+  public CoordinateAxis getMirrorAxis() {
+    return new CoordinateAxis(opensimSimulationJNI.EllipsoidJoint_getMirrorAxis(swigCPtr, this), true);
+  }
+
+  /**
+   * Set whether the ellipsoid surface is drawn by generateDecorations().
+   */
+  public void setEllipsoidVisible(boolean visible) {
+    opensimSimulationJNI.EllipsoidJoint_setEllipsoidVisible(swigCPtr, this, visible);
   }
 
   public void extendScale(State s, ScaleSet scaleSet) {
@@ -226,30 +436,30 @@ public class EllipsoidJoint extends Joint {
   }
 
   /**
-   *  Indices of Coordinates for use as arguments to getCoordinate() and<br>
-   *         updCoordinate().<br>
+   * Indices of Coordinates for use as arguments to getCoordinate() and<br>
+   * updCoordinate().<br>
    * <br>
-   *         <b>C++ example</b><br>
-   *         {@code 
-          const auto& rx = myEllipsoidJoint.
-                           getCoordinate(EllipsoidJoint::Coord::Rotation1X);
-          }<br>
+   * <b>C++ example</b><br>
+   * {@code 
+  const auto& rx = myEllipsoidJoint.
+                   getCoordinate(EllipsoidJoint::Coord::Rotation1X);
+  }<br>
    * <br>
-   *         <b>Python example</b><br>
-   *         {@code 
-          import opensim
-          rx = myEllipsoidJoint.getCoordinate(opensim.EllipsoidJoint.Coord_Rotation1X)
-          }<br>
+   * <b>Python example</b><br>
+   * {@code 
+  import opensim as osim
+  rx = myEllipsoidJoint.getCoordinate(osim.EllipsoidJoint.Coord_Rotation1X)
+  }<br>
    * <br>
-   *         <b>Java example</b><br>
-   *         {@code 
-          rx = myEllipsoidJoint.getCoordinate(EllipsoidJoint.Coord.Rotation1X);
-          }<br>
+   * <b>Java example</b><br>
+   * {@code 
+  rx = myEllipsoidJoint.getCoordinate(EllipsoidJoint.Coord.Rotation1X);
+  }<br>
    * <br>
-   *         <b>MATLAB example</b><br>
-   *         {@code 
-          rx = myEllipsoidJoint.get_coordinates(0);
-          }
+   * <b>MATLAB example</b><br>
+   * {@code 
+  rx = myEllipsoidJoint.get_coordinates(0);
+  }
    */
   public final static class Coord {
     /**

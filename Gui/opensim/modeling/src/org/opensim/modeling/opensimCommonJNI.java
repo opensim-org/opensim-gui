@@ -114,6 +114,7 @@ public class opensimCommonJNI {
   public final static native long computeKNearestNeighbors__SWIG_1(long jarg1, Matrix jarg1_, long jarg2, Matrix jarg2_);
   public final static native double factorizeMatrixNonNegative(long jarg1, Matrix jarg1_, int jarg2, int jarg3, double jarg4, long jarg5, Matrix jarg5_, long jarg6, Matrix jarg6_);
   public final static native int choose(int jarg1, int jarg2);
+  public final static native String getCoordinateAxisName(long jarg1, CoordinateAxis jarg1_);
   public final static native boolean isValidFileName(long jarg1);
   public final static native void delete_LogSink(long jarg1);
   public final static native void LogSink_sink(long jarg1, LogSink jarg1_, long jarg2);
@@ -2282,6 +2283,15 @@ public class opensimCommonJNI {
   public final static native void TableUtilities_filterLowpass__SWIG_1(long jarg1, TimeSeriesTable jarg1_, double jarg2);
   public final static native void TableUtilities_pad(long jarg1, TimeSeriesTable jarg1_, int jarg2);
   public final static native long TableUtilities_convertRotationsToEulerAngles(long jarg1);
+  public final static native long TableUtilities_findNonFiniteElements(long jarg1, TimeSeriesTable jarg1_);
+  public final static native long TableUtilities_hampel__SWIG_0(long jarg1, TimeSeriesTable jarg1_, int jarg2, double jarg3, double jarg4);
+  public final static native long TableUtilities_hampel__SWIG_1(long jarg1, TimeSeriesTable jarg1_, int jarg2, double jarg3);
+  public final static native long TableUtilities_hampel__SWIG_2(long jarg1, TimeSeriesTable jarg1_, int jarg2);
+  public final static native long TableUtilities_hampel__SWIG_3(long jarg1, TimeSeriesTable jarg1_);
+  public final static native long TableUtilities_hampel__SWIG_4(long jarg1, MatrixBaseDouble jarg1_, int jarg2, double jarg3, double jarg4);
+  public final static native long TableUtilities_hampel__SWIG_5(long jarg1, MatrixBaseDouble jarg1_, int jarg2, double jarg3);
+  public final static native long TableUtilities_hampel__SWIG_6(long jarg1, MatrixBaseDouble jarg1_, int jarg2);
+  public final static native long TableUtilities_hampel__SWIG_7(long jarg1, MatrixBaseDouble jarg1_);
   public final static native long TableUtilities_concatenateVec3(long jarg1, TimeSeriesTableVec3 jarg1_, long jarg2, TimeSeriesTableVec3 jarg2_);
   public final static native long TableUtilities_concatenate(long jarg1, TimeSeriesTable jarg1_, long jarg2, TimeSeriesTable jarg2_);
   public final static native long TableUtilities_concatenateQuaternion(long jarg1, TimeSeriesTableQuaternion jarg1_, long jarg2, TimeSeriesTableQuaternion jarg2_);
@@ -2305,6 +2315,7 @@ public class opensimCommonJNI {
   public final static native void DataTable_setRow__SWIG_1(long jarg1, DataTable jarg1_, double jarg2, long jarg3, RowVector jarg3_);
   public final static native void DataTable_removeRowAtIndex(long jarg1, DataTable jarg1_, long jarg2);
   public final static native void DataTable_removeRow(long jarg1, DataTable jarg1_, double jarg2);
+  public final static native void DataTable_removeRows(long jarg1, DataTable jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTable_getIndependentColumn(long jarg1, DataTable jarg1_);
   public final static native void DataTable_appendColumn__SWIG_0(long jarg1, DataTable jarg1_, String jarg2, long jarg3);
   public final static native void DataTable_appendColumn__SWIG_1(long jarg1, DataTable jarg1_, String jarg2, long jarg3, Vector jarg3_);
@@ -2358,6 +2369,7 @@ public class opensimCommonJNI {
   public final static native void DataTableVec3_setRow__SWIG_1(long jarg1, DataTableVec3 jarg1_, double jarg2, long jarg3, RowVectorVec3 jarg3_);
   public final static native void DataTableVec3_removeRowAtIndex(long jarg1, DataTableVec3 jarg1_, long jarg2);
   public final static native void DataTableVec3_removeRow(long jarg1, DataTableVec3 jarg1_, double jarg2);
+  public final static native void DataTableVec3_removeRows(long jarg1, DataTableVec3 jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableVec3_getIndependentColumn(long jarg1, DataTableVec3 jarg1_);
   public final static native void DataTableVec3_appendColumn__SWIG_0(long jarg1, DataTableVec3 jarg1_, String jarg2, long jarg3);
   public final static native void DataTableVec3_appendColumn__SWIG_1(long jarg1, DataTableVec3 jarg1_, String jarg2, long jarg3, VectorVec3 jarg3_);
@@ -2401,6 +2413,7 @@ public class opensimCommonJNI {
   public final static native void DataTableUnitVec3_setRow__SWIG_1(long jarg1, DataTableUnitVec3 jarg1_, double jarg2, long jarg3);
   public final static native void DataTableUnitVec3_removeRowAtIndex(long jarg1, DataTableUnitVec3 jarg1_, long jarg2);
   public final static native void DataTableUnitVec3_removeRow(long jarg1, DataTableUnitVec3 jarg1_, double jarg2);
+  public final static native void DataTableUnitVec3_removeRows(long jarg1, DataTableUnitVec3 jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableUnitVec3_getIndependentColumn(long jarg1, DataTableUnitVec3 jarg1_);
   public final static native void DataTableUnitVec3_appendColumn__SWIG_0(long jarg1, DataTableUnitVec3 jarg1_, String jarg2, long jarg3);
   public final static native void DataTableUnitVec3_appendColumn__SWIG_1(long jarg1, DataTableUnitVec3 jarg1_, String jarg2, long jarg3);
@@ -2444,6 +2457,7 @@ public class opensimCommonJNI {
   public final static native void DataTableQuaternion_setRow__SWIG_1(long jarg1, DataTableQuaternion jarg1_, double jarg2, long jarg3, RowVectorQuaternion jarg3_);
   public final static native void DataTableQuaternion_removeRowAtIndex(long jarg1, DataTableQuaternion jarg1_, long jarg2);
   public final static native void DataTableQuaternion_removeRow(long jarg1, DataTableQuaternion jarg1_, double jarg2);
+  public final static native void DataTableQuaternion_removeRows(long jarg1, DataTableQuaternion jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableQuaternion_getIndependentColumn(long jarg1, DataTableQuaternion jarg1_);
   public final static native void DataTableQuaternion_appendColumn__SWIG_0(long jarg1, DataTableQuaternion jarg1_, String jarg2, long jarg3);
   public final static native void DataTableQuaternion_appendColumn__SWIG_1(long jarg1, DataTableQuaternion jarg1_, String jarg2, long jarg3, VectorQuaternion jarg3_);
@@ -2487,6 +2501,7 @@ public class opensimCommonJNI {
   public final static native void DataTableVec6_setRow__SWIG_1(long jarg1, DataTableVec6 jarg1_, double jarg2, long jarg3, RowVectorVec6 jarg3_);
   public final static native void DataTableVec6_removeRowAtIndex(long jarg1, DataTableVec6 jarg1_, long jarg2);
   public final static native void DataTableVec6_removeRow(long jarg1, DataTableVec6 jarg1_, double jarg2);
+  public final static native void DataTableVec6_removeRows(long jarg1, DataTableVec6 jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableVec6_getIndependentColumn(long jarg1, DataTableVec6 jarg1_);
   public final static native void DataTableVec6_appendColumn__SWIG_0(long jarg1, DataTableVec6 jarg1_, String jarg2, long jarg3);
   public final static native void DataTableVec6_appendColumn__SWIG_1(long jarg1, DataTableVec6 jarg1_, String jarg2, long jarg3, VectorVec6 jarg3_);
@@ -2530,6 +2545,7 @@ public class opensimCommonJNI {
   public final static native void DataTableSpatialVec_setRow__SWIG_1(long jarg1, DataTableSpatialVec jarg1_, double jarg2, long jarg3);
   public final static native void DataTableSpatialVec_removeRowAtIndex(long jarg1, DataTableSpatialVec jarg1_, long jarg2);
   public final static native void DataTableSpatialVec_removeRow(long jarg1, DataTableSpatialVec jarg1_, double jarg2);
+  public final static native void DataTableSpatialVec_removeRows(long jarg1, DataTableSpatialVec jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableSpatialVec_getIndependentColumn(long jarg1, DataTableSpatialVec jarg1_);
   public final static native void DataTableSpatialVec_appendColumn__SWIG_0(long jarg1, DataTableSpatialVec jarg1_, String jarg2, long jarg3);
   public final static native void DataTableSpatialVec_appendColumn__SWIG_1(long jarg1, DataTableSpatialVec jarg1_, String jarg2, long jarg3, VectorOfSpatialVec jarg3_);
@@ -2573,6 +2589,7 @@ public class opensimCommonJNI {
   public final static native void DataTableMat33_setRow__SWIG_1(long jarg1, DataTableMat33 jarg1_, double jarg2, long jarg3, RowVectorMat33 jarg3_);
   public final static native void DataTableMat33_removeRowAtIndex(long jarg1, DataTableMat33 jarg1_, long jarg2);
   public final static native void DataTableMat33_removeRow(long jarg1, DataTableMat33 jarg1_, double jarg2);
+  public final static native void DataTableMat33_removeRows(long jarg1, DataTableMat33 jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableMat33_getIndependentColumn(long jarg1, DataTableMat33 jarg1_);
   public final static native void DataTableMat33_appendColumn__SWIG_0(long jarg1, DataTableMat33 jarg1_, String jarg2, long jarg3);
   public final static native void DataTableMat33_appendColumn__SWIG_1(long jarg1, DataTableMat33 jarg1_, String jarg2, long jarg3, VectorMat33 jarg3_);
@@ -2615,6 +2632,7 @@ public class opensimCommonJNI {
   public final static native void DataTableRotation_setRow__SWIG_1(long jarg1, DataTableRotation jarg1_, double jarg2, long jarg3, RowVectorRotation jarg3_);
   public final static native void DataTableRotation_removeRowAtIndex(long jarg1, DataTableRotation jarg1_, long jarg2);
   public final static native void DataTableRotation_removeRow(long jarg1, DataTableRotation jarg1_, double jarg2);
+  public final static native void DataTableRotation_removeRows(long jarg1, DataTableRotation jarg1_, long jarg2, StdVectorBool jarg2_);
   public final static native long DataTableRotation_getIndependentColumn(long jarg1, DataTableRotation jarg1_);
   public final static native void DataTableRotation_appendColumn__SWIG_0(long jarg1, DataTableRotation jarg1_, String jarg2, long jarg3);
   public final static native void DataTableRotation_appendColumn__SWIG_1(long jarg1, DataTableRotation jarg1_, String jarg2, long jarg3, VectorRotation jarg3_);

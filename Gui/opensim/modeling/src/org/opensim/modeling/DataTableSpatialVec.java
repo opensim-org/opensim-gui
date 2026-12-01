@@ -276,6 +276,21 @@ public class DataTableSpatialVec extends AbstractDataTable {
   }
 
   /**
+   *  Remove the rows marked `true` in `rowsToRemove`, which must have one<br>
+   *     entry per row. The surviving rows keep their order, and the column labels<br>
+   *     and table metadata are unchanged.<br>
+   * <br>
+   *     This is linear in the number of rows, whereas removing rows one at a time<br>
+   *     with removeRowAtIndex() is quadratic, since each removal shifts every row<br>
+   *     that follows it.<br>
+   * <br>
+   *     @throws IncorrectNumRows If `rowsToRemove` does not have one entry per row.
+   */
+  public void removeRows(StdVectorBool rowsToRemove) {
+    opensimCommonJNI.DataTableSpatialVec_removeRows(swigCPtr, this, StdVectorBool.getCPtr(rowsToRemove), rowsToRemove);
+  }
+
+  /**
    *  End of Row accessors/mutators.<br>
    *  Get independent column.                                               
    */

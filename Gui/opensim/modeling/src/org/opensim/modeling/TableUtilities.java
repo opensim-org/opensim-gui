@@ -181,6 +181,164 @@ public class TableUtilities {
   }
 
   /**
+   *  Find the elements of a table that are non-finite (NaN or infinite).<br>
+   * <br>
+   *  The result holds the (row, column) index of each non-finite element,<br>
+   *  ordered by row and then by column.
+   */
+  public static StdVectorPairIntInt findNonFiniteElements(TimeSeriesTable table) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_findNonFiniteElements(TimeSeriesTable.getCPtr(table), table), true);
+  }
+
+  /**
+   *  Find the outlying elements of a table using the Hampel identifier.<br>
+   * <br>
+   *  For each element, a window is centered on it spanning<br>
+   *  `numAdjacentSamples` elements on either side, truncate at the ends of<br>
+   *  the column. The element is reported as an outlier if it lies more than<br>
+   *  `numStandardDeviations` estimated standard deviations from the median of<br>
+   *  that window. The standard deviation is estimated from the window's<br>
+   *  median absolute deviation (MAD), scaled by 1.4826 so that it is a<br>
+   *  consistent estimator for normally distributed data.<br>
+   * <br>
+   *  Both the median and the MAD are computed over the finite elements of<br>
+   *  the window only. Any non-finite values are marked as outliers. Elements<br>
+   *  deviating from their window median by less than `minimumDeviation` are<br>
+   *  not reported.<br>
+   * <br>
+   *  @return the (row, column) index of each outlying element, ordered by<br>
+   *           row and then by column.<br>
+   *  @throws Exception if `numAdjacentSamples` is not positive, or if<br>
+   *          `numStandardDeviations` or `minimumDeviation` is negative or<br>
+   *          non-finite.
+   */
+  public static StdVectorPairIntInt hampel(TimeSeriesTable table, int numAdjacentSamples, double numStandardDeviations, double minimumDeviation) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_0(TimeSeriesTable.getCPtr(table), table, numAdjacentSamples, numStandardDeviations, minimumDeviation), true);
+  }
+
+  /**
+   *  Find the outlying elements of a table using the Hampel identifier.<br>
+   * <br>
+   *  For each element, a window is centered on it spanning<br>
+   *  `numAdjacentSamples` elements on either side, truncate at the ends of<br>
+   *  the column. The element is reported as an outlier if it lies more than<br>
+   *  `numStandardDeviations` estimated standard deviations from the median of<br>
+   *  that window. The standard deviation is estimated from the window's<br>
+   *  median absolute deviation (MAD), scaled by 1.4826 so that it is a<br>
+   *  consistent estimator for normally distributed data.<br>
+   * <br>
+   *  Both the median and the MAD are computed over the finite elements of<br>
+   *  the window only. Any non-finite values are marked as outliers. Elements<br>
+   *  deviating from their window median by less than `minimumDeviation` are<br>
+   *  not reported.<br>
+   * <br>
+   *  @return the (row, column) index of each outlying element, ordered by<br>
+   *           row and then by column.<br>
+   *  @throws Exception if `numAdjacentSamples` is not positive, or if<br>
+   *          `numStandardDeviations` or `minimumDeviation` is negative or<br>
+   *          non-finite.
+   */
+  public static StdVectorPairIntInt hampel(TimeSeriesTable table, int numAdjacentSamples, double numStandardDeviations) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_1(TimeSeriesTable.getCPtr(table), table, numAdjacentSamples, numStandardDeviations), true);
+  }
+
+  /**
+   *  Find the outlying elements of a table using the Hampel identifier.<br>
+   * <br>
+   *  For each element, a window is centered on it spanning<br>
+   *  `numAdjacentSamples` elements on either side, truncate at the ends of<br>
+   *  the column. The element is reported as an outlier if it lies more than<br>
+   *  `numStandardDeviations` estimated standard deviations from the median of<br>
+   *  that window. The standard deviation is estimated from the window's<br>
+   *  median absolute deviation (MAD), scaled by 1.4826 so that it is a<br>
+   *  consistent estimator for normally distributed data.<br>
+   * <br>
+   *  Both the median and the MAD are computed over the finite elements of<br>
+   *  the window only. Any non-finite values are marked as outliers. Elements<br>
+   *  deviating from their window median by less than `minimumDeviation` are<br>
+   *  not reported.<br>
+   * <br>
+   *  @return the (row, column) index of each outlying element, ordered by<br>
+   *           row and then by column.<br>
+   *  @throws Exception if `numAdjacentSamples` is not positive, or if<br>
+   *          `numStandardDeviations` or `minimumDeviation` is negative or<br>
+   *          non-finite.
+   */
+  public static StdVectorPairIntInt hampel(TimeSeriesTable table, int numAdjacentSamples) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_2(TimeSeriesTable.getCPtr(table), table, numAdjacentSamples), true);
+  }
+
+  /**
+   *  Find the outlying elements of a table using the Hampel identifier.<br>
+   * <br>
+   *  For each element, a window is centered on it spanning<br>
+   *  `numAdjacentSamples` elements on either side, truncate at the ends of<br>
+   *  the column. The element is reported as an outlier if it lies more than<br>
+   *  `numStandardDeviations` estimated standard deviations from the median of<br>
+   *  that window. The standard deviation is estimated from the window's<br>
+   *  median absolute deviation (MAD), scaled by 1.4826 so that it is a<br>
+   *  consistent estimator for normally distributed data.<br>
+   * <br>
+   *  Both the median and the MAD are computed over the finite elements of<br>
+   *  the window only. Any non-finite values are marked as outliers. Elements<br>
+   *  deviating from their window median by less than `minimumDeviation` are<br>
+   *  not reported.<br>
+   * <br>
+   *  @return the (row, column) index of each outlying element, ordered by<br>
+   *           row and then by column.<br>
+   *  @throws Exception if `numAdjacentSamples` is not positive, or if<br>
+   *          `numStandardDeviations` or `minimumDeviation` is negative or<br>
+   *          non-finite.
+   */
+  public static StdVectorPairIntInt hampel(TimeSeriesTable table) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_3(TimeSeriesTable.getCPtr(table), table), true);
+  }
+
+  /**
+   *  <br>
+   * <br>
+   *  This overload operates on a matrix rather than a table. Valid for both<br>
+   *  `SimTK::Matrix` and `SimTK::MatrixView`, so a block of a larger<br>
+   *  matrix can be screened without copying it.
+   */
+  public static StdVectorPairIntInt hampel(MatrixBaseDouble data, int numAdjacentSamples, double numStandardDeviations, double minimumDeviation) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_4(MatrixBaseDouble.getCPtr(data), data, numAdjacentSamples, numStandardDeviations, minimumDeviation), true);
+  }
+
+  /**
+   *  <br>
+   * <br>
+   *  This overload operates on a matrix rather than a table. Valid for both<br>
+   *  `SimTK::Matrix` and `SimTK::MatrixView`, so a block of a larger<br>
+   *  matrix can be screened without copying it.
+   */
+  public static StdVectorPairIntInt hampel(MatrixBaseDouble data, int numAdjacentSamples, double numStandardDeviations) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_5(MatrixBaseDouble.getCPtr(data), data, numAdjacentSamples, numStandardDeviations), true);
+  }
+
+  /**
+   *  <br>
+   * <br>
+   *  This overload operates on a matrix rather than a table. Valid for both<br>
+   *  `SimTK::Matrix` and `SimTK::MatrixView`, so a block of a larger<br>
+   *  matrix can be screened without copying it.
+   */
+  public static StdVectorPairIntInt hampel(MatrixBaseDouble data, int numAdjacentSamples) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_6(MatrixBaseDouble.getCPtr(data), data, numAdjacentSamples), true);
+  }
+
+  /**
+   *  <br>
+   * <br>
+   *  This overload operates on a matrix rather than a table. Valid for both<br>
+   *  `SimTK::Matrix` and `SimTK::MatrixView`, so a block of a larger<br>
+   *  matrix can be screened without copying it.
+   */
+  public static StdVectorPairIntInt hampel(MatrixBaseDouble data) {
+    return new StdVectorPairIntInt(opensimCommonJNI.TableUtilities_hampel__SWIG_7(MatrixBaseDouble.getCPtr(data), data), true);
+  }
+
+  /**
    *  Utility to concatenate two TimeSeriesTables into a new table.<br>
    *  Requires that both tables contain elements of the same type and<br>
    *  have the same number of columns with the same labels. The initial<br>

@@ -69,6 +69,44 @@ public class opensimMocoJNI {
   public final static native String StdVectorString_doSet(long jarg1, StdVectorString jarg1_, int jarg2, String jarg3);
   public final static native void StdVectorString_doRemoveRange(long jarg1, StdVectorString jarg1_, int jarg2, int jarg3);
   public final static native void delete_StdVectorString(long jarg1);
+  public final static native long new_StdVectorBool__SWIG_0();
+  public final static native long new_StdVectorBool__SWIG_1(long jarg1, StdVectorBool jarg1_);
+  public final static native boolean StdVectorBool_isEmpty(long jarg1, StdVectorBool jarg1_);
+  public final static native void StdVectorBool_clear(long jarg1, StdVectorBool jarg1_);
+  public final static native long new_StdVectorBool__SWIG_2(int jarg1, boolean jarg2);
+  public final static native int StdVectorBool_doCapacity(long jarg1, StdVectorBool jarg1_);
+  public final static native void StdVectorBool_doReserve(long jarg1, StdVectorBool jarg1_, int jarg2);
+  public final static native int StdVectorBool_doSize(long jarg1, StdVectorBool jarg1_);
+  public final static native void StdVectorBool_doAdd__SWIG_0(long jarg1, StdVectorBool jarg1_, boolean jarg2);
+  public final static native void StdVectorBool_doAdd__SWIG_1(long jarg1, StdVectorBool jarg1_, int jarg2, boolean jarg3);
+  public final static native boolean StdVectorBool_doRemove(long jarg1, StdVectorBool jarg1_, int jarg2);
+  public final static native boolean StdVectorBool_doGet(long jarg1, StdVectorBool jarg1_, int jarg2);
+  public final static native boolean StdVectorBool_doSet(long jarg1, StdVectorBool jarg1_, int jarg2, boolean jarg3);
+  public final static native void StdVectorBool_doRemoveRange(long jarg1, StdVectorBool jarg1_, int jarg2, int jarg3);
+  public final static native void delete_StdVectorBool(long jarg1);
+  public final static native long new_StdPairIntInt__SWIG_0();
+  public final static native long new_StdPairIntInt__SWIG_1(int jarg1, int jarg2);
+  public final static native long new_StdPairIntInt__SWIG_2(long jarg1, StdPairIntInt jarg1_);
+  public final static native void StdPairIntInt_first_set(long jarg1, StdPairIntInt jarg1_, int jarg2);
+  public final static native int StdPairIntInt_first_get(long jarg1, StdPairIntInt jarg1_);
+  public final static native void StdPairIntInt_second_set(long jarg1, StdPairIntInt jarg1_, int jarg2);
+  public final static native int StdPairIntInt_second_get(long jarg1, StdPairIntInt jarg1_);
+  public final static native void delete_StdPairIntInt(long jarg1);
+  public final static native long new_StdVectorPairIntInt__SWIG_0();
+  public final static native long new_StdVectorPairIntInt__SWIG_1(long jarg1, StdVectorPairIntInt jarg1_);
+  public final static native boolean StdVectorPairIntInt_isEmpty(long jarg1, StdVectorPairIntInt jarg1_);
+  public final static native void StdVectorPairIntInt_clear(long jarg1, StdVectorPairIntInt jarg1_);
+  public final static native long new_StdVectorPairIntInt__SWIG_2(int jarg1, long jarg2, StdPairIntInt jarg2_);
+  public final static native int StdVectorPairIntInt_doCapacity(long jarg1, StdVectorPairIntInt jarg1_);
+  public final static native void StdVectorPairIntInt_doReserve(long jarg1, StdVectorPairIntInt jarg1_, int jarg2);
+  public final static native int StdVectorPairIntInt_doSize(long jarg1, StdVectorPairIntInt jarg1_);
+  public final static native void StdVectorPairIntInt_doAdd__SWIG_0(long jarg1, StdVectorPairIntInt jarg1_, long jarg2, StdPairIntInt jarg2_);
+  public final static native void StdVectorPairIntInt_doAdd__SWIG_1(long jarg1, StdVectorPairIntInt jarg1_, int jarg2, long jarg3, StdPairIntInt jarg3_);
+  public final static native long StdVectorPairIntInt_doRemove(long jarg1, StdVectorPairIntInt jarg1_, int jarg2);
+  public final static native long StdVectorPairIntInt_doGet(long jarg1, StdVectorPairIntInt jarg1_, int jarg2);
+  public final static native long StdVectorPairIntInt_doSet(long jarg1, StdVectorPairIntInt jarg1_, int jarg2, long jarg3, StdPairIntInt jarg3_);
+  public final static native void StdVectorPairIntInt_doRemoveRange(long jarg1, StdVectorPairIntInt jarg1_, int jarg2, int jarg3);
+  public final static native void delete_StdVectorPairIntInt(long jarg1);
 
   static {
       try{
