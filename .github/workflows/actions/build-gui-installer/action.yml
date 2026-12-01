@@ -49,7 +49,7 @@ runs:
         New-Item -ItemType Directory -Force -Path $nbmDir
 
         # Download the NBM file
-        Invoke-WebRequest -Uri "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.0/org-opensim-javabrowser.nbm" `
+        Invoke-WebRequest -Uri "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.1.dev/org-opensim-javabrowser.nbm" `
                           -OutFile "$nbmDir\org-opensim-javabrowser.nbm"
 
         # Extract the NBM
