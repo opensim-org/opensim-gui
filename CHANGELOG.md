@@ -6,6 +6,12 @@ request related to the change, then we may provide the commit.
 
 v4.6.1
 ======
+- Introduce Dollies and Tripods to save/restore camera positions as well as moving camera dollies.
+- Introduce options to select Video and Snapshot resolution, aspect ratio, trimming and looping videos.
+- Fix issue [#1672](https://github.com/opensim-org/opensim-gui/issues/1672): Markers do not animate outside of synced motion when dragging slider.
+- Fix issue [#1684](https://github.com/opensim-org/opensim-gui/issues/1684): Sync motion with experimental data get out of sync if looping and data have different time range.
+- Fix issue [#1679](https://github.com/opensim-org/opensim-gui/issues/1679): Associated forces stop playing if loop playback is turned on.
+- Fix issue [#1632](https://github.com/opensim-org/opensim-gui/issues/1632): Support for Scholz2015GeometryPath visualization in GUI.
 
 v4.6
 ======
