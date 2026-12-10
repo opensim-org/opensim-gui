@@ -1,4 +1,4 @@
-!/bin/sh
+#!/bin/sh
 
 # Who's the current user running the installer?
 # https://apple.stackexchange.com/questions/144159/how-can-i-determine-the-invoking-user-in-an-apple-installer-postinstall-script
