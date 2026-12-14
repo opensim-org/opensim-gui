@@ -34,13 +34,17 @@ import java.nio.file.Paths;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.Set;
 import java.util.UUID;
 import java.util.Vector;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import javax.swing.undo.AbstractUndoableEdit;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
@@ -112,6 +116,9 @@ public final class ViewDB extends Observable implements Observer, LookupListener
    private static WebSocketDB websocketdb;
    private static JSONObject jsondb;
    private SelectedObject selectInVisualizer = null;
+   private static final Pattern HEX8_JSON =
+        Pattern.compile("^[0-9a-f]{8}\\.json$", Pattern.CASE_INSENSITIVE);
+
    private static int frameRate = 30;
    /* Following block handles buffering Appearance changes so they're sent once
     * as a message to visualizer.
@@ -1559,5 +1566,25 @@ public final class ViewDB extends Observable implements Observer, LookupListener
         // Could make this more robust by keeping track of uuid but as of now
         // there's at most one animation in the viewer.
         websocketdb.broadcastMessageJson(currentAnimation, null);
+    }
+    // remove files created temporarily for use by viewer
+    public void cleanupViewerfiles() {
+        Path tmp = Paths.get(JettyMain.getServerWorkingDir());
+        if (Files.exists(tmp)) {
+            try (Stream<Path> walk = Files.walk(tmp)) {
+                walk.filter(Files::isRegularFile)
+                    .filter(p -> HEX8_JSON.matcher(p.getFileName().toString()).matches())
+                    .forEach(p -> {
+                    try {
+                        Files.deleteIfExists(p);
+                    } catch (IOException ex) {
+                        Exceptions.printStackTrace(ex);
+                    }
+                });
+            } catch (IOException ex) {
+                // log, don't throw; shutdown shouldn't fail because of cleanup
+            }
+        }
+
     }
 }
