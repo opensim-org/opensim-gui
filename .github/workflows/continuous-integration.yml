@@ -12,6 +12,9 @@ on:
     tags:
       - '*'
 
+env:
+  OPENSIM_VISUALIZER_JAVABROWSER_NBM_URL: "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.1.dev/org-opensim-javabrowser.nbm"
+
 jobs:
   windows:
     name: Windows
@@ -68,7 +71,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $nbmDir
 
           # Download the NBM file
-          Invoke-WebRequest -Uri "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.1.dev/org-opensim-javabrowser.nbm" `
+          Invoke-WebRequest -Uri "${{ env.OPENSIM_VISUALIZER_JAVABROWSER_NBM_URL }}" `
                             -OutFile "$nbmDir\org-opensim-javabrowser.nbm"
 
           # Extract the NBM
@@ -249,7 +252,7 @@ jobs:
         mkdir -p "$NBM_DIR"
     
         # Download the NBM file
-        curl -L "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.1.dev/org-opensim-javabrowser.nbm" \
+        curl -L "${{ env.OPENSIM_VISUALIZER_JAVABROWSER_NBM_URL }}" \
              -o "$NBM_DIR/org-opensim-javabrowser.nbm"
     
         # Extract the NBM (nbm is a zip)
@@ -402,7 +405,7 @@ jobs:
     
         # Download the NBM file pinned to version v4.6.1
         wget -O "$NBM_DIR/org-opensim-javabrowser.nbm" \
-             "https://github.com/opensim-org/opensim-visualizer/releases/download/v4.6.1.dev/org-opensim-javabrowser.nbm"
+             "${{ env.OPENSIM_VISUALIZER_JAVABROWSER_NBM_URL }}"
     
         # Extract the NBM (nbm is a zip)
         mkdir -p "$EXTRACT_DIR"
