@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir build
           cd build
-          cmake ../ -G"Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=${{ github.workspace }}/opensim-core/install -DANT_ARGS="-Dnbplatform.default.netbeans.dest.dir=C:/Program Files/NetBeans-17/netbeans;-Dnbplatform.default.harness.dir=C:/Program Files/NetBeans-17/netbeans/harness;-Dmsvc.redist.exe=C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\vcredist_x64.exe"
+          cmake ../ -G"Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=${{ github.workspace }}/opensim-core/install -DANT_ARGS="-Dnbplatform.default.netbeans.dest.dir=C:/Program Files/NetBeans-19/netbeans;-Dnbplatform.default.harness.dir=C:/Program Files/NetBeans-19/netbeans/harness;-Dmsvc.redist.exe=C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\14.44.35112\vcredist_x64.exe"
           cmake --build . --target CopyOpenSimCore --config Release
           cmake --build . --target CopyModels --config Release
           cmake --build . --target PrepareInstaller --config Release
@@ -150,7 +150,7 @@ jobs:
         distribution: 'zulu'
         java-version: 8
 
-    - name: Install NetBeans 17
+    - name: Install NetBeans 19
       # `brew cask install netbeans-java-se` requires sudo but brew won't allow sudo,
       # so we install NetBeans ourselves.
       # Note: Cask 'netbeans' gives version 11.2, while 'netbeans-java-se' gives 8.2.
@@ -174,9 +174,8 @@ jobs:
         export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
         echo "JAVA_HOME=$JAVA_HOME" >> $GITHUB_ENV
         echo $JAVA_HOME
-        wget https://archive.apache.org/dist/netbeans/netbeans-installers/17/Apache-NetBeans-17-bin-macosx.dmg
-        hdiutil attach Apache-NetBeans-17-bin-macosx.dmg
-        sudo installer -pkg /Volumes/Apache\ NetBeans\ 17/Apache\ NetBeans\ 17.pkg -target /
+        wget https://archive.apache.org/dist/netbeans/netbeans-installers/19/Apache-NetBeans-19.pkg
+        sudo installer -pkg Apache-NetBeans-19.pkg -target /
         sudo -k
 
     - name: Cache opensim-core-dependencies
@@ -231,7 +230,7 @@ jobs:
       run: |
         mkdir build
         cd build
-        cmake ../ -DCMAKE_PREFIX_PATH=$GITHUB_WORKSPACE/opensim-core/build/ci-make-macos-release/install -DANT_ARGS="-Dnbplatform.default.netbeans.dest.dir=/Applications/NetBeans/Apache NetBeans 17.app/Contents/Resources/NetBeans/netbeans;-Dnbplatform.default.harness.dir=/Applications/NetBeans/Apache NetBeans 17.app/Contents/Resources/NetBeans/netbeans/harness"
+        cmake ../ -DCMAKE_PREFIX_PATH=$GITHUB_WORKSPACE/opensim-core/build/ci-make-macos-release/install -DANT_ARGS="-Dnbplatform.default.netbeans.dest.dir=/Applications/NetBeans/Apache NetBeans 19.app/Contents/Resources/NetBeans/netbeans;-Dnbplatform.default.harness.dir=/Applications/NetBeans/Apache NetBeans 19.app/Contents/Resources/NetBeans/netbeans/harness"
         make CopyOpenSimCore
         make PrepareInstaller
         # Read the value of the cache variable storing the GUI build version.
@@ -332,8 +331,8 @@ jobs:
 
     - name: Download and Install Netbeans
       run: |
-        wget -q https://archive.apache.org/dist/netbeans/netbeans/17/netbeans-17-bin.zip
-        unzip -q netbeans-17-bin.zip -d $HOME
+        wget -q https://archive.apache.org/dist/netbeans/netbeans/19/netbeans-19-bin.zip
+        unzip -q netbeans-19-bin.zip -d $HOME
 
     - name: Cache opensim-core-dependencies
       id: cache-dependencies
