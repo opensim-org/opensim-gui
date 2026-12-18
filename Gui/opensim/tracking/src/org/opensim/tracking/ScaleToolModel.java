@@ -955,7 +955,7 @@ public class ScaleToolModel extends Observable implements Observer {
       relativeToAbsolutePaths(fileName);
 
       // reset some things in the scale tool which we will not use
-      scaleTool.getGenericModelMaker().setModelFileName("Unassigned"); // TODO: what should we really set this to?
+      scaleTool.getGenericModelMaker().setModelFileName(""); // TODO: what should we really set this to?
 
       // keep internal data in sync
       modifiedSinceLastExecute = true;

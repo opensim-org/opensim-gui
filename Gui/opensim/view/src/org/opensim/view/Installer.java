@@ -71,6 +71,7 @@ public class Installer extends ModuleInstall {
 
    // This function is called when File...Exit is chosen.
    public boolean closing() {
+      ViewDB.getInstance().cleanupViewerfiles();
       return ApplicationExit.confirmExit();
    }
 
